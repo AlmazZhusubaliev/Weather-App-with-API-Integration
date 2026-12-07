@@ -24,7 +24,7 @@
 - **API:** [OpenWeatherMap API](https://openweathermap.org/api) (эндпоинты `/data/2.5/weather` и `/data/2.5/forecast`).
 - **Дизайн:** авторский макет в [Figma](https://www.figma.com/design/s7xb8cFs6RTgVWXkZ8JWhF/Weather-App-%22Aba%22?node-id=0-1&p=f&t=F6q8MY5ZoqSAhjy4-0).
 - **Презентация:** [Аба - погода для ваших планов](https://canva.link/rx7j9uy964t5624) 
-- **Сайт:** [Погодное приложение Аба](https://drive.google.com/file/d/1Ho9cqzfhl08dduLs2-Fa-fUWL6WiBbnI/view?usp=sharing)
+- **Сайт:** [Погодное приложение Аба](https://drive.google.com/file/d/1tnlfkYhiktHAuW-PzT_stjbZt3uiIqGQ/view?usp=sharing)
 
 ---
 
