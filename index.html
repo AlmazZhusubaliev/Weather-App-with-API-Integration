@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аба — Погода для ваших планов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="weather-icon.webp" type="image/x-icon">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#overview" class="logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14534D" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <span>Аба</span>
+        </a>
+        <nav class="nav desktop-only">
+          <a href="#overview" class="nav-link active">Обзор</a>
+          <a href="#comparison" class="nav-link">Сравнение городов</a>
+          <a href="#comparison" class="nav-link">Избранное</a>
+        </nav>
+      </div>
+
+      <form id="search-form" class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7A77" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input type="text" id="city-input" placeholder="Найти город" autocomplete="off">
+      </form>
+    </div>
+  </header>
+
+  <main class="container main-content" id="overview">
+    <section class="city-header">
+      <div class="city-title-block">
+        <h1 class="city-name">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14534D" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="city-title">Бишкек</span>
+        </h1>
+        <p class="city-subtitle" id="city-date">Кыргызстан • Понедельник, 18 мая</p>
+      </div>
+
+      <div class="city-meta-block">
+        <div class="timezone-info">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7A77" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="city-time">14:30 • UTC+6</span>
+        </div>
+        <button id="fav-btn-desktop" class="fav-btn desktop-only" title="Добавить в избранное">
+          <span id="fav-star-desktop">★</span> Избранное
+        </button>
+      </div>
+    </section>
+
+    <section class="top-grid">
+      <div class="weather-hero-card">
+        <div class="hero-card-top">
+          <span class="hero-label" id="hero-city-upper">СЕЙЧАС В БИШКЕКЕ</span>
+          <span class="hero-badge desktop-only" id="hero-badge">Хороший день для прогулки</span>
+          <button id="fav-btn-mobile" class="fav-star-mobile mobile-only" aria-label="В избранное">☆</button>
+        </div>
+
+        <div class="hero-main-row">
+          <div class="hero-temp-wrap">
+            <div class="hero-temp" id="current-temp">+24°</div>
+            <div class="hero-desc" id="current-desc">Солнечно</div>
+            <div class="hero-feels" id="current-feels">Ощущается как +25° • +26° / +15°</div>
+          </div>
+          <div class="hero-weather-icon" id="hero-icon"></div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <span class="metric-label">🌬️ Ветер</span>
+            <strong class="metric-val" id="current-wind">3 м/с, СЗ</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">💧 Влажность</span>
+            <strong class="metric-val" id="current-humidity">38%</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">🌧️ Осадки</span>
+            <strong class="metric-val" id="current-precip">5%</strong>
+          </div>
+        </div>
+
+        <div class="hourly-section desktop-hourly">
+          <div class="hourly-header">
+            <span>По часам</span>
+            <span class="muted-small">Следующие 12 ч</span>
+          </div>
+          <div class="hourly-list" id="hourly-list-desktop"></div>
+        </div>
+      </div>
+
+      <div class="mobile-hourly-block mobile-only">
+        <div class="hourly-header">
+          <strong>По часам</strong>
+          <span class="muted-small">Следующие 12 ч</span>
+        </div>
+        <div class="hourly-list" id="hourly-list-mobile"></div>
+      </div>
+
+      <aside class="outfit-card">
+        <div class="outfit-header">
+          <span>Что надеть</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14534D" stroke-width="1.8">
+            <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/>
+          </svg>
+        </div>
+
+        <h2 class="outfit-headline" id="outfit-headline">Лёгкий слой — и вы готовы</h2>
+
+        <div class="outfit-summary-box">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#14534D" stroke-width="1.6">
+            <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/>
+          </svg>
+          <div>
+            <strong id="outfit-temp-title">Комфортно при +24°</strong>
+            <p id="outfit-temp-sub">Для прогулки по городу</p>
+          </div>
+        </div>
+
+        <ul class="outfit-checklist" id="outfit-list">
+          <li>✓ Футболка и лёгкие брюки</li>
+          <li>✓ Удобные кроссовки</li>
+          <li>👓 Солнцезащитные очки • SPF 30+</li>
+        </ul>
+
+        <div class="outfit-evening" id="outfit-evening">
+          <span class="evening-icon">🌬️</span>
+          <div>
+            <strong id="evening-title">На вечер возьмите рубашку</strong>
+            <p id="evening-sub">После 20:00 температура опустится до +18°</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>Прогноз на 5 дней</h2>
+          <span class="muted-small" id="forecast-range">18–22 мая</span>
+        </div>
+        <div class="forecast-list" id="forecast-list"></div>
+      </div>
+
+      <div class="panel-card" id="comparison">
+        <div class="panel-header">
+          <h2>Сравнение городов</h2>
+          <button id="add-compare-top" class="icon-plus-btn" title="Добавить город">+</button>
+        </div>
+        <p class="panel-subtitle" id="fav-count-label">Ваши избранные • 3 города</p>
+
+        <div class="compare-table-head">
+          <span>Город / местное время</span>
+          <div class="compare-cols">
+            <span>Сейчас</span>
+            <span class="desktop-only">Ветер</span>
+            <span class="desktop-only">Осадки</span>
+          </div>
+        </div>
+
+        <div class="compare-list" id="compare-list"></div>
+
+        <button id="add-compare-bottom" class="add-city-btn">+ Добавить город для сравнения</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Аба — погода для ваших планов</p>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ГОРОДА В СРАВНЕНИЕ -->
+  <div id="compare-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Добавить город для сравнения</h3>
+        <button id="close-modal" class="close-modal-btn">&times;</button>
+      </div>
+      <form id="modal-city-form" class="modal-form">
+        <input type="text" id="modal-city-input" placeholder="Например: Ош, Москва, Стамбул..." required>
+        <button type="submit" class="modal-submit-btn">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
